@@ -1,17 +1,26 @@
-"""Flask application entry point. Add API routes here."""
-
 from flask import Flask, jsonify
+from flask_cors import CORS
+from routes.prediction import prediction_bp
+from services.prediction_service import get_service, ModelLoadError
 
-
-def create_app() -> Flask:
+def create_app():
     app = Flask(__name__)
+    CORS(app)
+    app.register_blueprint(prediction_bp, url_prefix="/api")
+
+    @app.get("/")
+    def home():
+        return jsonify({"name": "FinRisk AI API", "status": "running"})
 
     @app.get("/api/health")
     def health():
-        return jsonify({"status": "ok", "service": "finrisk-ai-api"})
-
+        try:
+            return jsonify({"status": "ok", "models": get_service().available_models()})
+        except ModelLoadError as exc:
+            return jsonify({"status": "error", "message": str(exc)}), 503
     return app
 
+app = create_app()
 
 if __name__ == "__main__":
-    create_app().run(host="127.0.0.1", port=5000, debug=True)
+    app.run(host="127.0.0.1", port=5000, debug=True)

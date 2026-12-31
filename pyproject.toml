@@ -1,0 +1,15 @@
+[project]
+name = "finrisk-ai"
+version = "0.1.0"
+description = "Default template for PDM package"
+authors = [
+    {name = "jaya", email = "rahmat19hadiwijaya@gmail.com"},
+]
+dependencies = ["pandas>=3.1.2", "numpy>=2.5.5", "scikit-learn>=1.10.0", "matplotlib>=3.11.2", "seaborn>=0.13.2", "xlrd>=2.0.2", "openpyxl>=3.1.5", "jupyter>=1.1.1", "ipykernel>=7.4.0", "xgboost>=3.5.0", "tensorflow>=2.22.1"]
+requires-python = ">=3.12,<3.13"
+readme = "README.md"
+license = "MIT"
+
+
+[tool.pdm]
+distribution = false

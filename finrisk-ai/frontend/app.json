@@ -2,9 +2,18 @@
   "expo": {
     "name": "FinRisk AI",
     "slug": "finrisk-ai",
+    "scheme": "finriskai",
     "version": "1.0.0",
-    "orientation": "default",
+    "orientation": "portrait",
     "userInterfaceStyle": "dark",
-    "web": { "bundler": "metro" }
+    "web": {
+      "bundler": "metro",
+      "name": "FinRisk AI",
+      "shortName": "FinRisk AI"
+    },
+    "plugins": ["expo-router"],
+    "experiments": {
+      "typedRoutes": true
+    }
   }
 }
